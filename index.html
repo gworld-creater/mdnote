@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>MD 노트</title>
+<meta name="theme-color" content="#2f4858">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="btnList" aria-label="문서 목록">☰</button>
+  <input id="title" placeholder="제목" aria-label="제목">
+  <button id="btnSplit">나란히</button>
+  <button id="btnMode">보기</button>
+</header>
+<main>
+  <textarea id="editor" placeholder="여기에 글을 쓰세요" spellcheck="false"></textarea>
+  <article id="viewer" hidden></article>
+</main>
+<footer id="tools">
+  <div id="palette" hidden></div>
+  <div class="bar">
+    <button data-a="color" class="key">글자색</button>
+    <button data-a="mark" class="key">형광펜</button>
+    <button data-a="h1">제목1</button><button data-a="h2">제목2</button><button data-a="h3">제목3</button>
+    <button data-a="bold"><b>굵게</b></button>
+    <button data-a="italic"><i>기울임</i></button>
+    <button data-a="under"><u>밑줄</u></button>
+    <button data-a="strike"><s>취소선</s></button>
+    <button data-a="ul">• 목록</button><button data-a="ol">1. 목록</button><button data-a="check">☑ 할일</button>
+    <button data-a="quote">❝ 인용</button><button data-a="hr">― 구분선</button>
+    <button data-a="link">링크</button><button data-a="table">표</button>
+    <button data-a="undo">↶ 되돌리기</button><button data-a="redo">↷ 다시</button>
+  </div>
+</footer>
+<dialog id="menu">
+  <div class="row">
+    <button id="btnNew">새 문서</button>
+    <button id="btnOpen">파일 열기</button>
+    <button id="btnSave">.md 저장</button>
+    <button id="btnShare">공유</button>
+  </div>
+  <div class="row">
+    <button id="btnSmall">글자 작게</button><button id="btnBig">글자 크게</button>
+    <button id="btnSettings">⚙ 환경설정</button><button id="btnInstall" hidden>앱 설치</button><button id="btnClose">닫기</button>
+  </div>
+  <ul id="docs"></ul>
+</dialog>
+<dialog id="settings">
+  <h3>환경설정</h3>
+  <p><b>저장 폴더</b><br><span id="folderName"></span></p>
+  <div class="row">
+    <button id="btnFolder">폴더 지정</button>
+    <button id="btnFolderOff">지정 해제</button>
+    <button id="btnSettingsClose">닫기</button>
+  </div>
+  <p id="folderHelp"></p>
+  <hr>
+  <p><b>내 색상 추가</b></p>
+  <div class="row">
+    <select id="colorType" aria-label="종류"><option value="color">글자색</option><option value="mark">형광펜</option></select>
+    <input type="color" id="colorValue" value="#00897b" aria-label="색 고르기">
+    <input id="colorName" placeholder="색 이름" maxlength="10" aria-label="색 이름">
+    <button id="btnAddColor">추가</button>
+  </div>
+  <ul id="myColors"></ul>
+</dialog>
+<input type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+<script src="md.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
